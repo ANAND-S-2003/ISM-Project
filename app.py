@@ -1,3 +1,5 @@
+﻿import os
+
 from flask import Flask, jsonify, redirect, render_template, request, url_for
 
 from modules.feature_engineering import extract_features
@@ -74,4 +76,4 @@ def risk_route(key_id):
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
